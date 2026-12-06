@@ -3,299 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Russian River AI Partners | AI Consulting & Marketing for Sonoma County Businesses</title>
-<meta name="description" content="Honest AI consulting and marketing for businesses in Guerneville, Santa Rosa, Sebastopol, Windsor, and across Sonoma County. Free consultation. We tell you what's worth doing with AI and marketing, and what isn't.">
+<title>Russian River AI Partners | AI Systems and Automation, Sonoma County</title>
+<meta name="description" content="Russian River AI Partners designs, builds, and runs AI systems and automation for owner-led businesses. Based in Sonoma County. Free initial consultation.">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root {
-    --ink: #1a1d1f;
-    --ink-soft: #4a4f54;
-    --paper: #faf8f4;
-    --card: #ffffff;
+    --ink: #111111;
+    --ink-soft: #55595d;
+    --paper: #f7f5f0;
+    --rule: #d9d4ca;
     --accent: #7a3b2e;
-    --accent-soft: #f0e4dd;
-    --line: #e6e0d8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--paper);
     color: var(--ink);
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--ink); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
 
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250,248,244,0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-  }
-  header .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 16px; padding-bottom: 16px;
-    max-width: none;
-    padding-left: 32px; padding-right: 32px;
-  }
-  .logo { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
-  .logo svg { flex-shrink: 0; }
-  .logo .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .logo .logo-text .line1 { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
-  .logo .logo-text .line2 { font-weight: 700; font-size: 0.6rem; letter-spacing: 0.12em; color: var(--ink-soft); }
-  nav a { color: var(--ink-soft); text-decoration: none; margin-left: 28px; font-size: 0.95rem; }
+  /* Header */
+  header { border-bottom: 1px solid var(--rule); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .wordmark { text-decoration: none; font-family: Georgia, serif; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  nav a { color: var(--ink-soft); text-decoration: none; margin-left: 28px; font-size: 0.92rem; }
   nav a:hover { color: var(--ink); }
-  .cta-btn {
+
+  /* Hero */
+  .hero { padding: 120px 0 104px; }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    max-width: 800px;
+    margin-bottom: 32px;
+  }
+  .hero p.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 620px; margin-bottom: 40px; }
+  .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .btn {
     display: inline-block;
-    background: var(--accent);
-    color: #fff !important;
-    padding: 11px 22px;
-    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 26px;
     text-decoration: none;
+    font-size: 0.96rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: opacity 0.15s ease;
   }
-  .cta-btn:hover { opacity: 0.88; }
-  .cta-btn.ghost {
+  .btn:hover { background: var(--accent); }
+  .text-link { color: var(--ink-soft); font-size: 0.96rem; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Sections */
+  section { padding: 96px 0; border-top: 1px solid var(--rule); }
+  .label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px; }
+  h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.01em; max-width: 680px; margin-bottom: 28px; }
+  .prose { max-width: 680px; color: var(--ink-soft); font-size: 1.02rem; }
+  .prose p + p { margin-top: 16px; }
+
+  /* Approach: numbered rows */
+  .steps { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .step { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .step .num { font-family: Georgia, serif; font-size: 1.05rem; color: var(--ink-soft); }
+  .step h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; margin-bottom: 8px; }
+  .step p { color: var(--ink-soft); max-width: 620px; }
+
+  /* Services: text list */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; margin-top: 56px; }
+  .service h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.25rem; margin-bottom: 10px; }
+  .service p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* Background */
+  .background p { color: var(--ink-soft); max-width: 680px; font-size: 1.02rem; }
+  .background p + p { margin-top: 18px; }
+
+  /* FAQ */
+  .faq { margin-top: 48px; max-width: 760px; }
+  .faq-item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .faq-item:first-child { border-top: 1px solid var(--rule); }
+  .faq-item h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.15rem; margin-bottom: 10px; }
+  .faq-item p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* Contact */
+  .contact { padding: 120px 0; }
+  .contact h2 { margin-bottom: 18px; }
+  .contact .prose { margin-bottom: 36px; }
+  #rrai-consult-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 560px; }
+  #rrai-consult-form input[type="email"] {
+    flex: 1 1 260px;
+    border: 1px solid var(--ink);
     background: transparent;
-    color: var(--accent) !important;
-    border: 1.5px solid var(--accent);
+    padding: 14px 16px;
+    font-size: 0.96rem;
+    font-family: inherit;
+    color: var(--ink);
   }
-
-  .hero {
-    padding: 88px 0 64px;
-    text-align: center;
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.82rem;
+  #rrai-consult-form button {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 26px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 22px;
+    font-size: 0.96rem;
+    cursor: pointer;
+    font-family: inherit;
   }
-  h1 {
-    font-size: clamp(2.1rem, 5vw, 3.1rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-  }
-  .hero p.sub {
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-    max-width: 640px;
-    margin: 0 auto 34px;
-  }
-  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  #rrai-consult-form button:hover { background: var(--accent); }
+  #rrai-consult-thanks { display: none; color: var(--ink-soft); margin-top: 14px; }
+  .fine { font-size: 0.8rem; color: var(--ink-soft); margin-top: 16px; }
 
-  section { padding: 64px 0; }
-  section.alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 1.9rem);
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
-    text-align: center;
-  }
-  .section-sub {
-    text-align: center;
-    color: var(--ink-soft);
-    max-width: 560px;
-    margin: 0 auto 44px;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
-  }
-  .service-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 28px;
-  }
-  .service-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
-  .service-card p { color: var(--ink-soft); font-size: 0.96rem; }
-
-  .trust-block {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 36px;
-  }
-  .trust-block p { color: var(--ink-soft); margin-bottom: 16px; }
-  .trust-block p:last-child { margin-bottom: 0; }
-
-  .faq-item {
-    border-bottom: 1px solid var(--line);
-    padding: 22px 0;
-  }
-  .faq-item:first-child { padding-top: 0; }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-item h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .faq-item p { color: var(--ink-soft); font-size: 0.97rem; }
-
-  .final-cta {
-    text-align: center;
-    padding: 72px 0;
-  }
-  .final-cta h2 { margin-bottom: 14px; }
-  .final-cta p { color: var(--ink-soft); margin-bottom: 30px; }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 40px 0;
-    text-align: center;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-  }
+  /* Footer */
+  footer { border-top: 1px solid var(--rule); padding: 56px 0 64px; font-size: 0.9rem; color: var(--ink-soft); }
+  footer .cols { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  footer .wordmark { color: var(--ink); }
   footer a { color: var(--ink-soft); }
+  .news-inline { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .news-inline input[type="email"] { border: 1px solid var(--rule); background: transparent; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; min-width: 220px; }
+  .news-inline button { background: transparent; border: 1px solid var(--ink); padding: 10px 16px; font-family: inherit; font-size: 0.9rem; cursor: pointer; color: var(--ink); }
+  .news-inline button:hover { background: var(--ink); color: var(--paper); }
+  #rrai-newsletter-thanks { display: none; margin-top: 10px; }
 
-  @media (max-width: 600px) {
-    nav a { margin-left: 14px; font-size: 0.85rem; }
-    .hero { padding: 56px 0 40px; }
+  /* Chat */
+  #rrai-chat-btn {
+    position: fixed; bottom: 22px; right: 22px; z-index: 999;
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 12px 18px; font-family: inherit; font-size: 0.9rem; cursor: pointer;
   }
+  #rrai-chat-btn:hover { background: var(--accent); }
+  #rrai-chat-panel {
+    position: fixed; bottom: 70px; right: 22px; z-index: 999;
+    width: 400px; max-width: calc(100vw - 44px);
+    height: 540px; max-height: calc(100vh - 110px);
+    background: var(--paper); border: 1px solid var(--ink);
+    display: none; flex-direction: column;
+  }
+  #rrai-chat-panel.open { display: flex; }
+  #rrai-chat-header { padding: 14px 16px; border-bottom: 1px solid var(--rule); font-family: Georgia, serif; display: flex; justify-content: space-between; align-items: center; }
+  #rrai-chat-header button { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--ink); }
+  #rrai-chat-messages { flex: 1; overflow-y: auto; padding: 16px; font-size: 0.9rem; }
+  .rrai-msg { margin-bottom: 12px; }
+  .rrai-msg.user { text-align: right; }
+  .rrai-msg .bubble { display: inline-block; padding: 8px 12px; max-width: 85%; border: 1px solid var(--rule); background: #fff; }
+  .rrai-msg.user .bubble { background: var(--paper); }
+  #rrai-chat-input-row { display: flex; border-top: 1px solid var(--rule); padding: 10px; gap: 8px; }
+  #rrai-chat-input { flex: 1; border: 1px solid var(--rule); padding: 8px 10px; font-size: 0.9rem; font-family: inherit; background: #fff; }
+  #rrai-chat-send { background: var(--ink); color: var(--paper); border: none; padding: 0 14px; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
 
-  .stats-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 20px;
-    margin-top: 44px;
-    padding-top: 36px;
-    border-top: 1px solid var(--line);
+  @media (max-width: 720px) {
+    .hero { padding: 80px 0 72px; }
+    section { padding: 72px 0; }
+    .services { grid-template-columns: 1fr; gap: 36px; }
+    .step { grid-template-columns: 1fr; gap: 8px; }
+    nav a.hide-sm { display: none; }
+    nav a { margin-left: 18px; }
   }
-  .stat { text-align: center; }
-  .stat .num { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
-  .stat .label { font-size: 0.82rem; color: var(--ink-soft); margin-top: 4px; }
-
-  .worked-at {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    text-align: center;
-  }
-  .worked-at .eyebrow-small {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8a8f94;
-    margin-bottom: 18px;
-  }
-  .worked-at .companies {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 26px 38px;
-  }
-  .worked-at .companies img {
-    height: 26px;
-    width: auto;
-    max-width: 110px;
-    object-fit: contain;
-    filter: grayscale(1) opacity(0.55);
-    transition: filter 0.2s ease;
-  }
-  .worked-at .companies img:hover {
-    filter: grayscale(0) opacity(1);
-  }
-  @media (max-width: 600px) {
-    .worked-at .companies { gap: 18px 26px; }
-    .worked-at .companies img { height: 20px; max-width: 88px; }
-  }
-
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-  }
-  .process-step {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 28px;
-    position: relative;
-  }
-  .process-step .step-num {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 3px 10px;
-    border-radius: 100px;
-    margin-bottom: 14px;
-  }
-  .process-step h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .process-step p { color: var(--ink-soft); font-size: 0.94rem; }
 </style>
-<link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a href="#" class="logo">
-      <svg width="24" height="21" viewBox="0 0 70 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M0 60 L20 20 L20 60 Z" fill="#7a3b2e"/>
-        <path d="M25 60 L45 10 L45 60 Z" fill="#7a3b2e"/>
-        <path d="M50 60 L70 0 L70 60 Z" fill="#7a3b2e"/>
-      </svg>
-      <span class="logo-text">
-        <span class="line1">RUSSIAN RIVER</span>
-        <span class="line2">AI PARTNERS</span>
-      </span>
-    </a>
+    <a href="#" class="wordmark">Russian River AI Partners</a>
     <nav>
       <a href="#approach">Approach</a>
       <a href="#services">Services</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact" class="cta-btn ghost" style="margin-left:20px;">Get in Touch</a>
+      <a href="#faq" class="hide-sm">Questions</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" style="border-top:none;">
   <div class="wrap">
-    <span class="eyebrow">AI Consulting &amp; Marketing · Sonoma County</span>
-    <h1>Capture More Customers.<br>Cut the Busywork.</h1>
-    <p class="sub">We help owner-operated local businesses figure out what's actually worth doing with AI and marketing, and just as often, tell you what to skip. No software to install, no long contracts, no jargon.</p>
-    <div class="hero-ctas">
-      <a href="#contact" class="cta-btn">Book a Free Consultation</a>
-    </div>
-
-    <div class="stats-strip">
-      <div class="stat"><div class="num">9+ yrs</div><div class="label">Building &amp; automating systems with AI</div></div>
-      <div class="stat"><div class="num">5+ yrs</div><div class="label">Brand marketing at global brands</div></div>
-      <div class="stat"><div class="num">Free</div><div class="label">First consultation, no obligation</div></div>
+    <h1>Honest AI systems for owner-led businesses.</h1>
+    <p class="lede">We design, build, and run automation and AI workflows for owner-operated companies, and we will tell you when the right answer is not AI. Based in Sonoma County, working across the North Bay.</p>
+    <div class="actions">
+      <a href="#contact" class="btn">Book a free consultation</a>
+      <a href="#approach" class="text-link">How we work</a>
     </div>
   </div>
 </section>
 
-<section id="approach" class="alt">
+<section id="approach">
   <div class="wrap">
-    <h2>How We Work</h2>
-    <p class="section-sub">Three steps, every time. No jargon, no surprises.</p>
-    <div class="process-grid">
-      <div class="process-step">
-        <span class="step-num">01</span>
-        <h3>Diagnose</h3>
-        <p>A free consultation where we learn your business, your pain points, and what's already working. We tell you honestly what's worth pursuing, including when the answer is nothing.</p>
+    <div class="label">Approach</div>
+    <h2>Diagnose first. Build only what earns its place. Then run it.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <div>
+          <h3>Diagnose</h3>
+          <p>A free consultation to learn how your business actually runs, where the friction is, and what already works. We will tell you plainly when the right answer is to do nothing.</p>
+        </div>
       </div>
-      <div class="process-step">
-        <span class="step-num">02</span>
-        <h3>Build</h3>
-        <p>We build the specific solution that addresses your real opportunity, whether that's an AI tool, a website, or a marketing system. Everything is scoped and agreed upfront, before any work begins.</p>
+      <div class="step">
+        <div class="num">02</div>
+        <div>
+          <h3>Build</h3>
+          <p>We build the specific system that addresses your real opportunity: an AI workflow, an automation, a site, or a marketing system. Scope and price are agreed in writing before any work begins.</p>
+        </div>
       </div>
-      <div class="process-step">
-        <span class="step-num">03</span>
-        <h3>Manage</h3>
-        <p>We run and monitor what we built, with a plain-language readout each month showing what's working and what to adjust.</p>
+      <div class="step">
+        <div class="num">03</div>
+        <div>
+          <h3>Run</h3>
+          <p>We operate what we built and send a plain-language monthly readout: what is working, what is not, and what we change next.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -303,136 +221,132 @@
 
 <section id="services">
   <div class="wrap">
-    <h2>What We Do</h2>
-    <p class="section-sub">Honest advice on AI, and hands-on marketing that actually runs. Here's what that looks like in practice.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>AI Consulting</h3>
-        <p>Readiness assessments, honest tool recommendations, and straightforward implementation. We'll tell you what's worth doing, and just as often, what isn't.</p>
+    <div class="label">Services</div>
+    <h2>Four things we do, in the order most clients need them.</h2>
+    <div class="services">
+      <div class="service">
+        <h3>AI systems and automation</h3>
+        <p>Readiness assessments, tool selection based on your workflows rather than hype, and implementation that your team can actually operate.</p>
       </div>
-      <div class="service-card">
-        <h3>Creative Testing &amp; Optimization</h3>
-        <p>Most local businesses quietly lose customers to underperforming pages and ads without ever knowing it. We test versions of your site and creative against each other, keep whichever actually converts, and drop what doesn't.</p>
+      <div class="service">
+        <h3>Document and process automation</h3>
+        <p>HR paperwork, forms, invoices, and other repetitive admin work, moved off your team's desks and into systems that run without them.</p>
       </div>
-      <div class="service-card">
-        <h3>Document &amp; Process Automation</h3>
-        <p>HR paperwork, forms, invoices, and other repetitive admin work, automated so your team spends less time on data entry and more time on the business.</p>
+      <div class="service">
+        <h3>Marketing systems</h3>
+        <p>Creative and page testing against real conversions, email capture and retention flows, and local visibility across Google Business Profile and reviews.</p>
       </div>
-      <div class="service-card">
-        <h3>Ongoing Management</h3>
-        <p>We manage what we built on an ongoing basis and send you a plain-language monthly readout of what's actually working, and what isn't. No long-term contract required.</p>
-      </div>
-      <div class="service-card">
-        <h3>Local Visibility &amp; SEO</h3>
-        <p>Google Business Profile, reviews, and consistent business info across the sites people actually search, so you show up when someone nearby looks for a business like yours.</p>
-      </div>
-      <div class="service-card">
-        <h3>Email Marketing &amp; Customer Retention</h3>
-        <p>Turn one-time visitors into repeat customers: capture emails, send targeted offers, and stay in touch automatically instead of letting people visit once and disappear.</p>
+      <div class="service">
+        <h3>Ongoing management</h3>
+        <p>We run what we build on a monthly basis with no long-term contract, and report in plain language on what it is doing for the business.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="alt">
+<section id="background">
   <div class="wrap">
-    <h2>Why Trust Us With This</h2>
-    <div class="trust-block">
-      <p>We bring over 9 years of workflow automation and AI-integration experience at companies like Amazon, Activision, and Scopely, including work on games that generated hundreds of millions of dollars in revenue.</p>
-      <p>Add over 5 years in brand marketing at Adidas, Michael Kors, and Kate Spade, and you get a team that understands both the systems behind a business and what makes customers actually engage and come back.</p>
-
-      <div class="worked-at" style="margin-top:28px; padding-top:24px; border-top:1px solid var(--line);">
-        <div class="eyebrow-small">Our team's background includes time at</div>
-        <div class="companies">
-          <img src="logos/amazon.png" alt="Amazon" loading="lazy">
-          <img src="logos/activision.png" alt="Activision" loading="lazy">
-          <img src="logos/scopely.png" alt="Scopely" loading="lazy">
-          <img src="logos/adidas.png" alt="Adidas" loading="lazy">
-          <img src="logos/michael-kors.png" alt="Michael Kors" loading="lazy">
-          <img src="logos/kate-spade.png" alt="Kate Spade" loading="lazy">
-        </div>
-      </div>
+    <div class="label">Background</div>
+    <h2>Systems people who have built at scale, and marketers who know what converts.</h2>
+    <div class="background">
+      <p>Nine years of workflow automation and AI integration at Amazon, Activision, and Scopely, including work on games that generated hundreds of millions of dollars in revenue.</p>
+      <p>Five years in brand marketing at Adidas, Michael Kors, and Kate Spade. The work on both sides is the same: find where a system leaks, fix it, and measure the result.</p>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-      <h3>What exactly do you do? Are you selling me software?</h3>
-      <p>No products, no subscriptions to some platform we built. We're advisors first: we learn your business, figure out where the real opportunities are, and build or run the specific thing that addresses it. We also run the ongoing work if you want us to, since we're not just a consultant who leaves you with a report.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Why AI, and why now?</h3>
-      <p>AI has changed what a small team can take on. A business with a handful of employees can now have the kind of consistency and follow-through that used to require a much bigger team. We're not here to sell AI as a concept; we're here to tell you honestly which parts of that actually apply to you.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>My business is doing fine. Why would I need this?</h3>
-      <p>Fair question, and often the honest answer is: you might not, not yet. If growth has come mostly from referrals and timing rather than anything deliberate, there's usually something worth exploring. If that's not you, we'll say so on the call.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What kind of businesses do you work with?</h3>
-      <p>Owner-operated local businesses in Sonoma County and the broader North Bay: wineries, restaurants, hospitality, retail, and other small and mid-sized operations where the owner is still closely involved in day-to-day work.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Do you just tell us what to do, or do we actually have a say?</h3>
-      <p>This is built to be collaborative, not prescriptive. You know your customers and your business better than we ever will, so we work with you on what actually fits how you operate, not a one-size-fits-all package.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Will AI replace my staff?</h3>
-      <p>No. Think of it as taking the repetitive, administrative weight off the people you already have, so they spend more time on the parts of the job that actually need a person.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Do I need to be technical to work with you?</h3>
-      <p>Not at all. That's the point of hiring an advisor instead of buying software. We handle the technical side and explain everything in plain language.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>What does it cost?</h3>
-      <p>The first consultation is always free. Beyond that, pricing depends on the scope of the project, there's no one-size-fits-all number. You'll get a specific, no-surprises quote after the free consultation, before any work starts. No long-term contract required.</p>
+    <div class="label">Questions</div>
+    <h2>Common questions before the first call.</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Are you selling me software?</h3>
+        <p>No. We are advisors first. We learn the business, find the real opportunities, and build or run the specific system that addresses them. We do not sell a platform of our own.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why AI, and why now?</h3>
+        <p>A small team can now do work that used to need a much larger one. We are not selling AI as a concept. We will tell you which parts apply to your business and which do not.</p>
+      </div>
+      <div class="faq-item">
+        <h3>My business is doing fine. Why would I need this?</h3>
+        <p>Often you may not, yet. If growth has come mostly from referrals and timing, there is usually something worth examining. If not, we will say so on the call.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will AI replace my staff?</h3>
+        <p>No. The goal is to take repetitive administrative work off the people you already employ, so they spend more of their time on the work that needs a person.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does it cost?</h3>
+        <p>The first consultation is free. After it, you receive a written scope and price before any work starts. There is no long-term contract.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="final-cta">
+<section id="contact" class="contact">
   <div class="wrap">
-    <h2>Let's Talk About Your Business</h2>
-    <p>Tell us where to reach you and we'll set up your free consultation. No pressure, no obligation, just an honest read on what's worth doing.</p>
-
-    <div style="margin-top:28px;">
-      <form action="https://assets.mailerlite.com/jsonp/2505974/forms/192842615590225366/subscribe" method="post" target="rrai-ml-frame-consult" style="display:flex; flex-direction:column; gap:12px; max-width:320px; margin:0 auto;" id="rrai-consult-form">
-        <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email" style="width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:10px; padding:13px 14px; font-size:0.95rem; font-family:inherit; text-align:center;">
-        <input type="hidden" name="ml-submit" value="1">
-        <input type="hidden" name="anticsrf" value="true">
-        <button type="submit" style="width:100%; background:var(--accent); color:#fff; border:none; border-radius:10px; padding:13px; font-weight:600; font-size:0.95rem; cursor:pointer;">Book My Free Consultation</button>
-      </form>
-      <div id="rrai-consult-thanks" style="display:none; margin-top:14px; color:var(--ink-soft); font-size:0.85rem;">Check your inbox, we'll be in touch shortly to set up your consultation.</div>
-      <div style="margin-top:16px; font-size:0.78rem; color:var(--ink-soft); max-width:320px; margin-left:auto; margin-right:auto;">You can unsubscribe anytime. For more details, review our <a href="privacy.html" style="color:var(--accent);">Privacy Policy</a>.</div>
-      <iframe name="rrai-ml-frame-consult" style="display:none;"></iframe>
+    <div class="label">Contact</div>
+    <h2>Start with a conversation about what is actually slowing your business down.</h2>
+    <div class="prose">
+      <p>Tell us where to reach you and we will set up a free consultation. No obligation, and an honest answer on whether we are the right fit.</p>
     </div>
+    <form action="https://assets.mailerlite.com/jsonp/2505974/forms/192842615590225366/subscribe" method="post" target="rrai-ml-frame-consult" id="rrai-consult-form">
+      <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email">
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
+      <button type="submit">Book my free consultation</button>
+    </form>
+    <div id="rrai-consult-thanks">Thanks. We will be in touch shortly to set up your consultation.</div>
+    <p class="fine">You can unsubscribe at any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <iframe name="rrai-ml-frame-consult" style="display:none;"></iframe>
   </div>
 </section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="wordmark">Russian River AI Partners</div>
+        <p style="margin-top:12px;">Serving Guerneville, Santa Rosa, Sebastopol, Windsor, and Sonoma County.</p>
+        <p style="margin-top:8px;"><a href="mailto:info@russianriveraipartners.com">info@russianriveraipartners.com</a></p>
+        <p style="margin-top:8px;">&copy; 2026 Russian River AI Partners. All rights reserved.</p>
+        <p style="margin-top:8px;"><a href="privacy.html">Privacy Policy</a></p>
+      </div>
+      <div style="max-width:340px;">
+        <div style="color:var(--ink); font-family:Georgia, serif; font-size:1rem;">Quarterly notes on AI and marketing</div>
+        <p style="margin-top:6px; font-size:0.88rem;">Short, practical, sent four times a year.</p>
+        <form id="rrai-newsletter-form" class="news-inline" action="https://assets.mailerlite.com/jsonp/2505974/forms/192840175391343862/subscribe" method="post" target="rrai-ml-frame">
+          <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email">
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="rrai-newsletter-thanks"><p>Thanks. You are on the list.</p></div>
+        <iframe name="rrai-ml-frame" style="display:none;"></iframe>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="rrai-chat-btn" aria-label="Open chat">Ask a question</button>
+
+<div id="rrai-chat-panel">
+  <div id="rrai-chat-header">
+    <span>Ask us anything</span>
+    <button id="rrai-chat-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="rrai-chat-messages">
+    <div class="rrai-msg"><div class="bubble">Hi. I can answer questions about AI systems and automation for your business. What would you like to know?</div></div>
+  </div>
+  <div id="rrai-chat-input-row">
+    <input id="rrai-chat-input" type="text" placeholder="Type a message...">
+    <button id="rrai-chat-send">Send</button>
+  </div>
+</div>
 
 <script>
-  (function() {
-    const inlineForm = document.getElementById('rrai-newsletter-inline-form');
-    if (inlineForm) {
-      inlineForm.addEventListener('submit', () => {
-        setTimeout(() => {
-          inlineForm.style.display = 'none';
-          document.getElementById('rrai-newsletter-inline-thanks').style.display = 'block';
-        }, 600);
-      });
-    }
-
+  (function () {
     const consultForm = document.getElementById('rrai-consult-form');
     if (consultForm) {
       consultForm.addEventListener('submit', () => {
@@ -442,154 +356,19 @@
         }, 600);
       });
     }
+
+    const newsForm = document.getElementById('rrai-newsletter-form');
+    if (newsForm) {
+      newsForm.addEventListener('submit', () => {
+        setTimeout(() => {
+          newsForm.style.display = 'none';
+          document.getElementById('rrai-newsletter-thanks').style.display = 'block';
+        }, 600);
+      });
+    }
   })();
-</script>
 
-<footer>
-  <div class="wrap">
-    <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;">
-      <svg width="20" height="17" viewBox="0 0 70 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M0 60 L20 20 L20 60 Z" fill="#7a3b2e"/>
-        <path d="M25 60 L45 10 L45 60 Z" fill="#7a3b2e"/>
-        <path d="M50 60 L70 0 L70 60 Z" fill="#7a3b2e"/>
-      </svg>
-      <span style="font-weight:700; color:var(--ink); font-size:0.95rem;">Russian River AI Partners</span>
-    </div>
-    <p>Serving Guerneville, Santa Rosa, Sebastopol, Windsor &amp; all of Sonoma County</p>
-    <p style="margin-top:8px;"><a href="mailto:info@russianriveraipartners.com">info@russianriveraipartners.com</a></p>
-    <p style="margin-top:8px; font-size:0.8rem; color:var(--ink-soft);">&copy; 2026 Russian River AI Partners. All rights reserved.</p>
-  </div>
-</footer>
-
-<style>
-  #rrai-newsletter-overlay {
-    position: fixed; inset: 0; z-index: 998;
-    background: rgba(26,29,31,0.5);
-    display: none; align-items: center; justify-content: center;
-    padding: 20px;
-  }
-  #rrai-newsletter-overlay.open { display: flex; }
-  #rrai-newsletter-card {
-    background: var(--paper); border-radius: 12px; max-width: 340px; width: 100%;
-    padding: 22px 22px 18px; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.18);
-  }
-  #rrai-newsletter-close {
-    position: absolute; top: 10px; right: 12px; background: none; border: none;
-    font-size: 1.1rem; color: var(--ink-soft); cursor: pointer; line-height: 1;
-  }
-  #rrai-newsletter-card h3 { font-size: 0.98rem; font-weight: 600; margin: 0 0 5px; padding-right: 16px; }
-  #rrai-newsletter-card p { color: var(--ink-soft); font-size: 0.8rem; margin-bottom: 14px; line-height: 1.45; }
-  #rrai-newsletter-form { display: flex; gap: 8px; }
-  #rrai-newsletter-form input[type="email"] {
-    flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; font-size: 0.82rem; font-family: inherit;
-  }
-  #rrai-newsletter-form button {
-    background: var(--accent); color: #fff; border: none; border-radius: 7px;
-    padding: 8px 14px; font-weight: 600; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
-  }
-  #rrai-newsletter-fineprint { font-size: 0.7rem; color: var(--ink-soft); margin-top: 10px; text-align: left; }
-
-  #rrai-chat-btn {
-    position: fixed; bottom: 22px; right: 22px; z-index: 999;
-    width: 49px; height: 49px; border-radius: 50%;
-    background: var(--accent); border: none; cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-    display: flex; align-items: center; justify-content: center;
-  }
-  #rrai-chat-teaser {
-    position: fixed; bottom: 82px; right: 22px; z-index: 999;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 32px 12px 14px; max-width: 220px; width: max-content;
-    font-size: 0.85rem; color: var(--ink); line-height: 1.4;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-    display: none; cursor: pointer;
-  }
-  #rrai-chat-teaser.show { display: block; animation: rraiTeaserIn 0.25s ease; }
-  #rrai-chat-teaser::after {
-    content: ''; position: absolute; bottom: -8px; right: 26px;
-    width: 14px; height: 14px; background: var(--paper);
-    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    transform: rotate(45deg);
-  }
-  #rrai-chat-teaser-close {
-    position: absolute; top: 6px; right: 8px; background: none; border: none;
-    color: var(--ink-soft); font-size: 1rem; cursor: pointer; line-height: 1; padding: 2px;
-  }
-  @keyframes rraiTeaserIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  #rrai-chat-panel {
-    position: fixed; bottom: 84px; right: 22px; z-index: 999;
-    width: 420px; max-width: calc(100vw - 44px);
-    height: 600px; max-height: calc(100vh - 140px);
-    background: var(--paper); border: 1px solid var(--line);
-    border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-    display: none; flex-direction: column; overflow: hidden;
-  }
-  #rrai-chat-panel.open { display: flex; }
-  #rrai-chat-header {
-    background: var(--accent); color: #fff; padding: 14px 16px;
-    font-weight: 700; font-size: 0.95rem;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  #rrai-chat-header button { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
-  #rrai-chat-messages { flex: 1; overflow-y: auto; padding: 14px; font-size: 0.88rem; }
-  .rrai-msg { margin-bottom: 12px; line-height: 1.5; }
-  .rrai-msg.user { text-align: right; color: var(--ink); }
-  .rrai-msg.bot { text-align: left; color: var(--ink-soft); }
-  .rrai-msg .bubble { display: inline-block; padding: 8px 12px; border-radius: 10px; max-width: 85%; }
-  .rrai-msg.user .bubble { background: var(--accent-soft); color: var(--ink); }
-  .rrai-msg.bot .bubble { background: var(--card); border: 1px solid var(--line); }
-  #rrai-chat-input-row { display: flex; border-top: 1px solid var(--line); padding: 10px; gap: 8px; }
-  #rrai-chat-input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; font-family: inherit; }
-  #rrai-chat-send { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 0 14px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
-</style>
-
-<div id="rrai-newsletter-overlay">
-  <div id="rrai-newsletter-card">
-    <button id="rrai-newsletter-close" aria-label="Close">&times;</button>
-    <h3>Get our quarterly marketing report</h3>
-    <p>Marketing trends and AI tips, straight to your inbox.</p>
-
-    <form id="rrai-newsletter-form" action="https://assets.mailerlite.com/jsonp/2505974/forms/192840175391343862/subscribe" method="post" target="rrai-ml-frame">
-      <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email">
-      <input type="hidden" name="ml-submit" value="1">
-      <input type="hidden" name="anticsrf" value="true">
-      <button type="submit">Subscribe</button>
-    </form>
-    <div id="rrai-newsletter-thanks" style="display:none;">
-      <p style="margin:0;">Thanks! You're on the list.</p>
-    </div>
-    <div id="rrai-newsletter-fineprint">You can unsubscribe anytime. For more details, review our <a href="privacy.html" style="color:inherit; text-decoration:underline;">Privacy Policy</a>.</div>
-    <iframe name="rrai-ml-frame" style="display:none;"></iframe>
-  </div>
-</div>
-
-<div id="rrai-chat-teaser">
-  <button id="rrai-chat-teaser-close" aria-label="Dismiss">&times;</button>
-  Questions about AI for your business? Ask us anything.
-</div>
-
-<button id="rrai-chat-btn" aria-label="Open chat">
-  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="#faf8f4"/>
-  </svg>
-</button>
-
-<div id="rrai-chat-panel">
-  <div id="rrai-chat-header">
-    <span>Ask us anything</span>
-    <button id="rrai-chat-close" aria-label="Close chat">&times;</button>
-  </div>
-  <div id="rrai-chat-messages">
-    <div class="rrai-msg bot"><div class="bubble">Hi, I'm here to answer questions about AI consulting and marketing for your Sonoma County business. What can I help with?</div></div>
-  </div>
-  <div id="rrai-chat-input-row">
-    <input id="rrai-chat-input" type="text" placeholder="Type a message...">
-    <button id="rrai-chat-send">Send</button>
-  </div>
-</div>
-
-<script>
-  // Replace with your deployed Cloudflare Worker URL once set up.
+  // Chat widget. Replace with your deployed Cloudflare Worker URL once set up.
   const RRAI_CHAT_ENDPOINT = "https://russianriveraipartners.russianriveraipartners.workers.dev/";
 
   const rraiBtn = document.getElementById('rrai-chat-btn');
@@ -600,59 +379,17 @@
   const rraiSend = document.getElementById('rrai-chat-send');
   let rraiHistory = [];
 
-  // Newsletter popup
-  (function() {
-    const overlay = document.getElementById('rrai-newsletter-overlay');
-    const closeBtn = document.getElementById('rrai-newsletter-close');
-    const form = document.getElementById('rrai-newsletter-form');
-    const dismissedKey = 'rrai_newsletter_dismissed';
-
-    if (!localStorage.getItem(dismissedKey)) {
-      setTimeout(() => overlay.classList.add('open'), 4000);
-    }
-
-    function dismiss() {
-      overlay.classList.remove('open');
-      localStorage.setItem(dismissedKey, '1');
-    }
-
-    closeBtn.addEventListener('click', dismiss);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
-
-    if (form) {
-      form.addEventListener('submit', () => {
-        localStorage.setItem(dismissedKey, '1');
-        setTimeout(() => {
-          form.style.display = 'none';
-          document.getElementById('rrai-newsletter-thanks').style.display = 'block';
-        }, 600);
-      });
-    }
-  })();
-
-  rraiBtn.addEventListener('click', () => { rraiPanel.classList.toggle('open'); rraiTeaser.classList.remove('show'); });
+  rraiBtn.addEventListener('click', () => rraiPanel.classList.toggle('open'));
   rraiClose.addEventListener('click', () => rraiPanel.classList.remove('open'));
-
-  // Chat teaser bubble
-  const rraiTeaser = document.getElementById('rrai-chat-teaser');
-  const rraiTeaserClose = document.getElementById('rrai-chat-teaser-close');
-  if (!sessionStorage.getItem('rrai_chat_teaser_seen')) {
-    setTimeout(() => {
-      rraiTeaser.classList.add('show');
-      sessionStorage.setItem('rrai_chat_teaser_seen', '1');
-      setTimeout(() => rraiTeaser.classList.remove('show'), 10000);
-    }, 6000);
-  }
-  rraiTeaser.addEventListener('click', () => { rraiPanel.classList.add('open'); rraiTeaser.classList.remove('show'); });
-  rraiTeaserClose.addEventListener('click', (e) => { e.stopPropagation(); rraiTeaser.classList.remove('show'); });
 
   function rraiAddMessage(role, text) {
     const div = document.createElement('div');
-    div.className = 'rrai-msg ' + (role === 'user' ? 'user' : 'bot');
+    div.className = 'rrai-msg' + (role === 'user' ? ' user' : '');
     div.innerHTML = '<div class="bubble"></div>';
     div.querySelector('.bubble').textContent = text;
     rraiMessages.appendChild(div);
     rraiMessages.scrollTop = rraiMessages.scrollHeight;
+    return div;
   }
 
   async function rraiSendMessage() {
@@ -661,8 +398,7 @@
     rraiInput.value = '';
     rraiAddMessage('user', text);
     rraiHistory.push({ role: 'user', content: text });
-    rraiAddMessage('bot', 'Typing...');
-    const typingEl = rraiMessages.lastChild;
+    const typingEl = rraiAddMessage('bot', 'Typing...');
 
     try {
       const res = await fetch(RRAI_CHAT_ENDPOINT, {
