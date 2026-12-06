@@ -313,18 +313,6 @@
         <p style="margin-top:8px;">&copy; 2026 Russian River AI Partners. All rights reserved.</p>
         <p style="margin-top:8px;"><a href="privacy.html">Privacy Policy</a></p>
       </div>
-      <div style="max-width:340px;">
-        <div style="color:var(--ink); font-family:Georgia, serif; font-size:1rem;">Quarterly notes on AI and marketing</div>
-        <p style="margin-top:6px; font-size:0.88rem;">Short, practical, sent four times a year.</p>
-        <form id="rrai-newsletter-form" class="news-inline" action="https://assets.mailerlite.com/jsonp/2505974/forms/192840175391343862/subscribe" method="post" target="rrai-ml-frame">
-          <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email">
-          <input type="hidden" name="ml-submit" value="1">
-          <input type="hidden" name="anticsrf" value="true">
-          <button type="submit">Subscribe</button>
-        </form>
-        <div id="rrai-newsletter-thanks"><p>Thanks. You are on the list.</p></div>
-        <iframe name="rrai-ml-frame" style="display:none;"></iframe>
-      </div>
     </div>
   </div>
 </footer>
@@ -357,15 +345,6 @@
       });
     }
 
-    const newsForm = document.getElementById('rrai-newsletter-form');
-    if (newsForm) {
-      newsForm.addEventListener('submit', () => {
-        setTimeout(() => {
-          newsForm.style.display = 'none';
-          document.getElementById('rrai-newsletter-thanks').style.display = 'block';
-        }, 600);
-      });
-    }
   })();
 
   // Chat widget. Replace with your deployed Cloudflare Worker URL once set up.
