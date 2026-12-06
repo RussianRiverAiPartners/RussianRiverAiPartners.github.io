@@ -1,25 +1,54 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample design: salon | Russian River AI Partners</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#ffe3d3;color:#2b1710;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 32px 60px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}nav b{font-size:22px;font-weight:800;letter-spacing:-.03em}
-.pill{background:#2b1710;color:#fff;border-radius:40px;padding:11px 22px;font-weight:600;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.tile{border-radius:26px;padding:28px}
-.a{grid-column:span 4;background:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
-h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:.95}
-.b{grid-column:span 2;background:#ff6b4a;color:#fff}.b h3{font-size:15px;font-weight:600;opacity:.9}
-.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.slots span{background:#fff;color:#2b1710;border-radius:30px;padding:9px 15px;font-weight:700;font-size:14px}
-.slots span.on{background:#2b1710;color:#fff}.b big{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1.05}
-.c,.d,.e{grid-column:span 2;background:#fff}.c{background:#c9e8d2}.e{background:#2b1710;color:#ffe3d3}
-.tile h4{font-size:19px;letter-spacing:-.02em}.tile p{font-size:14px;margin-top:6px;opacity:.75;line-height:1.5}.price{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:14px}
-.stars{color:#ff6b4a;letter-spacing:2px}
-.tag{position:fixed;right:16px;bottom:12px;font:12px system-ui;color:#fff;background:#0009;padding:6px 10px;border-radius:20px}
-@media(max-width:800px){.a,.b,.c,.d,.e{grid-column:span 6}}
-</style></head><body><div class="wrap"><nav><b>Lumen Studio</b><span class="pill">Book now</span></nav>
-<div class="grid"><div class="tile a"><h1>Nails and hair, done right.</h1><p style="font-size:17px;opacity:.75">Walk-ins welcome. Booking takes about a minute.</p></div>
-<div class="tile b"><h3>Next open</h3><big>Today, 4:30 PM</big><div class="slots"><span class="on">4:30</span><span>5:15</span><span>6:00</span><span>Tomorrow 9:00</span></div></div>
-<div class="tile c"><h4>Gel manicure</h4><p>Long-wear color with cuticle care.</p><div class="price">$55</div></div>
-<div class="tile d"><h4>Cut and style</h4><p>Consult, wash, cut, blowout.</p><div class="price">$80</div></div>
-<div class="tile e"><div class="stars">★★★★★</div><h4 style="margin-top:8px">Your best customer review goes here.</h4><p>Sample layout</p></div></div></div>
-<div class="tag">Sample design · Russian River AI Partners</div></body></html>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#17102b;--lilac:#e4dcff;--lime:#c9f23a;--pink:#ff7ab8}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--lilac);color:var(--ink)}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}nav b{font-size:26px;font-weight:900;letter-spacing:-.05em}
+.pill{background:var(--ink);color:#fff;border-radius:40px;padding:11px 22px;font-weight:700;font-size:14px;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 440px;gap:40px;padding:34px 0 70px;align-items:start}
+h1{font-size:clamp(3rem,7.6vw,6.6rem);font-weight:900;letter-spacing:-.06em;line-height:.88}
+h1 mark{background:var(--lime);color:var(--ink);padding:0 .1em;border-radius:.12em}
+.lead{font-size:19px;max-width:440px;margin:24px 0 28px;line-height:1.5}
+.menu{max-width:520px}.menu div{display:flex;justify-content:space-between;padding:13px 0;border-top:2px solid var(--ink);font-weight:700}.menu div:last-child{border-bottom:2px solid var(--ink)}.menu span{font-weight:500;opacity:.7;margin-left:8px;font-size:14px}
+.book{background:#fff;border-radius:28px;padding:26px;position:sticky;top:18px;box-shadow:8px 8px 0 var(--ink);border:2.5px solid var(--ink)}
+.book h2{font-size:24px;letter-spacing:-.03em;margin-bottom:16px}
+.lab{font-size:12px;font-weight:800;margin-bottom:8px;opacity:.6}
+.sty{display:flex;gap:10px;margin-bottom:20px}.sty button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:18px;padding:12px 6px;font:700 13px system-ui;cursor:pointer;color:var(--ink)}
+.sty button i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;font:900 18px/40px system-ui;font-style:normal;color:#fff}
+.sty button[aria-pressed=true]{background:var(--lime)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.slots button{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:12px 0;font:800 14px system-ui;cursor:pointer;color:var(--ink)}
+.slots button[aria-pressed=true]{background:var(--ink);color:#fff}.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.go{width:100%;background:var(--pink);border:2.5px solid var(--ink);border-radius:16px;padding:16px;font:900 16px system-ui;cursor:pointer;color:var(--ink)}
+.work{padding:20px 0 90px}.work h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;letter-spacing:-.05em;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid div{aspect-ratio:3/4;border-radius:22px;display:flex;align-items:flex-end;padding:14px;font-weight:800;font-size:14px;position:relative;overflow:hidden;color:var(--ink)}
+.grid svg{position:absolute;inset:0;width:100%;height:100%}.grid span{position:relative;background:#fff;padding:5px 11px;border-radius:20px}
+.tag{position:fixed;right:14px;bottom:12px;font:12px system-ui;color:#fff;background:#000a;padding:6px 10px;border-radius:20px;z-index:9}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.book{position:static}.grid{grid-template-columns:1fr 1fr}}
+.studio{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:28px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:10px 16px;font:800 14px system-ui;cursor:pointer;color:var(--ink)}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--ink);cursor:pointer}.sw button[aria-pressed=true]{outline-width:4px}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<nav><b>lumen.</b><a class="pill" href="#book">Book a chair</a></nav>
+<div class="hero"><div><h1>Fresh set.<br>Fresh <mark>cut.</mark></h1><p class="lead">Nails and hair in downtown Santa Rosa. Pick your stylist, see their real open times, and book in under a minute.</p>
+<div class="menu"><div>Gel manicure<span>60 min</span><b style="margin-left:auto">$55</b></div><div>Nail art add-on<span>per nail</span><b style="margin-left:auto">from $5</b></div><div>Cut and style<span>60 min</span><b style="margin-left:auto">$80</b></div><div>Color<span>2 to 3 hrs</span><b style="margin-left:auto">from $140</b></div></div></div>
+<div class="book" id="book"><h2>Book in 30 seconds</h2><div class="lab">Choose your stylist</div>
+<div class="sty" id="sty"><button aria-pressed="true" data-n="Maya"><i style="background:#7b4bd8">M</i>Maya<br><small>Nails</small></button><button aria-pressed="false" data-n="Jo"><i style="background:#e0457b">J</i>Jo<br><small>Hair</small></button><button aria-pressed="false" data-n="Ren"><i style="background:#1f9d7a">R</i>Ren<br><small>Color</small></button></div>
+<div class="lab">Open today</div><div class="slots" id="slots"></div><button class="go" id="go">Pick a time</button></div></div>
+<div class="work"><h2>Build your set</h2><div class="studio"><svg id="hand" viewBox="0 0 220 200" aria-label="Preview of your nail set"></svg>
+<div><div class="lab">Shape</div><div class="chips" id="shapes"></div><div class="lab" style="margin-top:18px">Color</div><div class="sw" id="sw"></div><p id="pick" style="margin-top:18px;font-weight:800;font-size:20px"></p><p style="opacity:.7;margin-top:4px;font-size:14px">Show this to Maya at your appointment. Gel manicure from $55.</p></div></div></div></div><div class="tag">Sample design · Russian River AI Partners</div>
+<script>
+const T={Maya:['2:15','3:30','4:45','5:30','6:15'],Jo:['1:00','1:45','4:00','5:00'],Ren:['3:00','5:15']};let who='Maya',t=null;
+function drawSlots(){const a=T[who];slots.innerHTML='';['1:00','1:45','2:15','3:00','3:30','4:00','4:45','5:00','5:15','5:30','6:15'].forEach(x=>{const b=document.createElement('button');b.textContent=x;if(!a.includes(x))b.disabled=true;b.setAttribute('aria-pressed',t===x);b.onclick=()=>{t=x;drawSlots()};slots.appendChild(b)});go.textContent=t?('Book '+who+' at '+t):'Pick a time';go.style.background=''}
+sty.onclick=e=>{const b=e.target.closest('button');if(!b)return;sty.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');who=b.dataset.n;t=null;drawSlots()};
+go.onclick=()=>{if(t){go.textContent='Booked (demo) ✓';go.style.background='#c9f23a'}};drawSlots();
+const SH={Short:{h:46,t:'r'},Square:{h:58,t:'s'},Almond:{h:74,t:'a'},Stiletto:{h:96,t:'p'}};
+const CO=[['Mauve','#b98a9c'],['Milk','#f6efe9'],['Cobalt','#2447d6'],['Chrome','#cfd2d8'],['Lime','#c9f23a'],['Cherry','#b5122e']];let sh='Almond',co=CO[0];
+function nail(x,hh,type,c){const w=30,y=170-hh;let d;if(type==='r')d=`M${x} 170 V${y+14} Q${x} ${y} ${x+w/2} ${y} Q${x+w} ${y} ${x+w} ${y+14} V170Z`;else if(type==='s')d=`M${x} 170 V${y+3} Q${x} ${y} ${x+3} ${y} H${x+w-3} Q${x+w} ${y} ${x+w} ${y+3} V170Z`;else if(type==='a')d=`M${x} 170 V${y+26} Q${x+4} ${y+6} ${x+w/2} ${y} Q${x+w-4} ${y+6} ${x+w} ${y+26} V170Z`;else d=`M${x} 170 V${y+34} Q${x+6} ${y+14} ${x+w/2} ${y} Q${x+w-6} ${y+14} ${x+w} ${y+34} V170Z`;return `<path d="${d}" fill="${c}" stroke="#17102b" stroke-width="2.5"/><path d="M${x+7} 168 V${y+hh*.35}" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`}
+function draw(){const o=SH[sh];const hs=[.9,1,.95,.78];hand.innerHTML=[18,64,110,156].map((x,i)=>nail(x,o.h*hs[i],o.t,co[1])).join('')+'<rect x="10" y="170" width="200" height="24" rx="10" fill="#f0c9b4" stroke="#17102b" stroke-width="2.5"/>';pick.textContent=sh+' · '+co[0]}
+shapes.innerHTML=Object.keys(SH).map(k=>`<button aria-pressed="${k===sh}">${k}</button>`).join('');
+shapes.onclick=e=>{if(e.target.tagName!=='BUTTON')return;sh=e.target.textContent;shapes.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===sh));draw()};
+sw.innerHTML=CO.map((c,i)=>`<button aria-label="${c[0]}" aria-pressed="${i===0}" style="background:radial-gradient(circle at 30% 25%,#fff8 0 12%,${c[1]} 45%,${c[1]} 100%)"></button>`).join('');
+sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...sw.children].indexOf(b);co=CO[i];[...sw.children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));draw()};draw();
+</script></body></html>
