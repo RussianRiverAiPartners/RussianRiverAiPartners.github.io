@@ -15,7 +15,7 @@
   :focus-visible { outline:3px solid var(--river); outline-offset:3px; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
   h1,h2,h3 { font-weight:800; letter-spacing:-0.035em; line-height:1.05; }
-  h1 { font-size:clamp(2.8rem,7vw,5.2rem); }
+  h1 { font-size:clamp(2.8rem,8vw,6.4rem); max-width:900px; }
   h2 { font-size:clamp(1.9rem,4vw,2.8rem); margin-bottom:14px; }
   h3 { font-size:1.25rem; letter-spacing:-0.02em; line-height:1.2; margin-bottom:8px; }
   .lede { font-size:1.15rem; color:var(--soft); max-width:520px; }
@@ -28,7 +28,7 @@
   nav a:hover { color:var(--ink); }
   section { padding:88px 0; }
   .hero { padding:56px 0 96px; }
-  .hero .wrap { display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
+  .hero .wrap { display:block; }
   .hero .lede { margin-top:22px; }
   .actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:30px; }
   .area { font-size:0.9rem; color:var(--soft); margin-top:22px; max-width:480px; }
@@ -102,24 +102,15 @@
 <body>
 <header><div class="wrap">
   <a href="#" class="wordmark">Russian River AI Partners</a>
-  <nav><a href="#services">Services</a><a href="#examples" class="hide-sm">Examples</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#services">Services</a><a href="#how" class="hide-sm">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
   <div>
     <h1>Be found. Be chosen. Repeat.</h1>
     <p class="lede">We help Sonoma County businesses show up when people search, look good when they click, and keep customers coming back.</p>
-    <div class="actions"><a href="#contact" class="btn">Get a free find-ability check</a><a href="#examples" class="link">See examples</a></div>
+    <div class="actions"><a href="#contact" class="btn">Get a free find-ability check</a><a href="#pricing" class="link">See pricing</a></div>
     <p class="area">Santa Rosa, Petaluma, Sebastopol, Healdsburg, Windsor, Sonoma, and the Russian River area.</p>
-  </div>
-  <div>
-    <div class="phone" role="img" aria-label="Example Google Maps search where a well-kept listing appears first with photos, reviews, and a book button">
-      <div class="bar">nail salon santa rosa</div>
-      <div class="map"><i style="left:22%;top:50%"></i><i style="left:70%;top:32%"></i><i class="hot" style="left:46%;top:34%"></i></div>
-      <div class="res top"><b>Sample Studio</b><span class="st">★★★★★</span> <span>4.9 · Open until 7 PM</span><br><span class="book">Book now</span></div>
-      <div class="res dim"><b>Another salon</b><span>★★★ 3.8 · Hours not listed</span></div>
-    </div>
-    <p class="cap">Example of a search result. Illustration only.</p>
   </div>
 </div></section>
 
@@ -131,17 +122,6 @@
     <div><h3>Get chosen</h3><p>Review requests after each visit, drafted replies you approve before they post, clear photos and offers, and an easy way to contact or book you.</p></div>
     <div><h3>Keep customers</h3><p>Follow-up email to past customers, a plain-language monthly readout, and the repetitive tasks in your week set up to run on their own. We can also train you and your team to run them yourselves.</p></div>
   </div>
-</div></section>
-
-<section id="examples" class="examples"><div class="wrap">
-  <h2>Sites we can build.</h2>
-  <p class="lede">Sample designs for three kinds of local business. Each is built around the first thing that customer wants to do, and the demos work: open one and try it.</p>
-  <div class="ex">
-    <a href="sample-winery.html"><img src="sample-winery.png" alt="Sample winery site with a tasting reservation card" loading="lazy"><span>Winery <small>Pick a time and reserve a tasting</small></span></a>
-    <a href="sample-salon.html"><img src="sample-salon.png" alt="Sample salon site showing the next open appointment times" loading="lazy"><span>Salon <small>Choose a stylist and book a chair</small></span></a>
-    <a href="sample-contractor.html"><img src="sample-contractor.png" alt="Sample contractor site with a free quote form" loading="lazy"><span>Contractor <small>Compare, estimate, request a quote</small></span></a>
-  </div>
-  <p class="note">These are sample designs with made-up businesses, not client work.</p>
 </div></section>
 
 <section class="check"><div class="wrap">
@@ -177,7 +157,7 @@
   <p class="note">Third-party costs such as phone numbers and software subscriptions are listed in your written scope, so there are no surprises on your bill.</p>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section id="how" style="padding-top:0"><div class="wrap">
   <h2>How it works.</h2>
   <div class="steps">
     <div class="step"><div><h3>Talk with us</h3><p>A free consultation, in person or by phone. We learn how customers find you today and what's already working. If you don't need us, we'll say so.</p></div></div>
