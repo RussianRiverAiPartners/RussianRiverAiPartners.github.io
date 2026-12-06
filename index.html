@@ -82,7 +82,12 @@
   footer { border-top: 1px solid var(--rule); padding: 50px 0 60px; font-size: 0.9rem; color: var(--soft); }
   footer a { color: var(--soft); }
 
+  .river { display:block; width:100%; height:auto; margin-top:56px; }
+  .check { background: var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:6px; padding:34px; margin-top:44px; }
+  .check ul { margin:14px 0 18px 20px; color:var(--soft); font-size:0.96rem; }
+  .check li { padding:3px 0; }
   @media (max-width: 760px) {
+    .check { padding:24px; }
     section { padding: 64px 0; }
     .hero { padding: 72px 0 64px; }
     .three, .services, .pricing { grid-template-columns: 1fr; }
@@ -113,51 +118,53 @@
   <div class="wrap">
     <div class="label">Websites and local marketing · Sonoma County</div>
     <h1>Be found. Be chosen. Repeat.</h1>
-<p class="lede">Local marketing for Sonoma County, with the busywork automated. We help customers find you, reach you, and come back.</p>
+    <p class="lede">We help Sonoma County businesses show up when people search, look good when they click, and keep customers coming back. We use modern tools to keep the work fast and the price fair.</p>
     <div class="actions">
-      <a href="#contact" class="btn">Book a free consultation</a>
+      <a href="#contact" class="btn">Get a free find-ability check</a>
       <a href="#pricing" class="btn ghost">See pricing</a>
     </div>
     <p class="area">Serving all of Sonoma County: Santa Rosa, Petaluma, Sebastopol, Healdsburg, Windsor, Sonoma, and the Russian River area.</p>
+    <svg class="river" viewBox="0 0 980 120" preserveAspectRatio="none" aria-hidden="true" role="presentation">
+      <path d="M0 78 C120 40 200 40 320 62 S520 96 640 66 S860 34 980 58 L980 120 L0 120 Z" fill="#e6e1cf"/>
+      <path d="M0 92 C140 62 230 66 350 84 S560 108 690 84 S880 58 980 78 L980 120 L0 120 Z" fill="#d5ddc6"/>
+      <path d="M0 104 C160 88 260 92 380 100 S620 114 760 100 S900 88 980 98" fill="none" stroke="#4f6b3a" stroke-width="2" opacity=".55"/>
+    </svg>
   </div>
 </section>
 
 <section id="services">
   <div class="wrap">
     <div class="label">What we do</div>
-    <h2>Everything you need online, handled for you.</h2>
-    <p class="lede">Most local owners already know they should be online. What they lack is the time to keep it all current. We do that part.</p>
-    <div class="services">
-      <div class="service">
-        <div class="tag">Core</div>
-        <h3>Website build and management</h3>
-        <p>A fast, mobile-friendly site with your hours, menu or services, photos, and a way to book or contact you. We keep it updated and monitor it every month.</p>
+    <h2>Three things, done well.</h2>
+    <p class="lede">Most local owners know they should be online. What they lack is the time to keep it all current. We take that on.</p>
+    <div class="three">
+      <div>
+        <div class="tag">1</div>
+        <h3>Get found</h3>
+        <p>A fast, mobile-friendly website and an accurate Google Business Profile, with consistent details across Yelp and other listings. These are the same basics that help you show up on Google Maps, in search, and when people ask an AI assistant for a recommendation.</p>
       </div>
-      <div class="service">
-        <div class="tag">Core</div>
-        <h3>Google Business Profile</h3>
-        <p>Your listing on Google Maps and Search, with accurate hours, photos, and regular posts. For many nearby customers, it's the first place they look.</p>
+      <div>
+        <div class="tag">2</div>
+        <h3>Get chosen</h3>
+        <p>Review requests after each visit, drafted replies you approve before they post, clear photos and offers, and an easy way to contact or book you.</p>
       </div>
-      <div class="service">
-        <div class="tag">Add-on</div>
-        <h3>Reviews, Yelp, and follow-up</h3>
-        <p>Review requests after each visit, your Yelp page managed alongside Google, drafted replies you approve before they post, and email to past customers when you have something worth sharing.</p>
+      <div>
+        <div class="tag">3</div>
+        <h3>Keep customers</h3>
+        <p>Follow-up emails to past customers, a monthly readout in plain language, and the repetitive tasks in your week set up to run on their own. We can also train you and your team to run them yourselves.</p>
       </div>
-      <div class="service">
-        <div class="tag">Add-on</div>
-        <h3>Readouts, testing, and campaigns</h3>
-        <p>A monthly report on where visitors come from and what they do, tests of your photos and offers, and campaigns to bring back lapsed customers. We act as your marketing consultant, with advice based on what is happening in your local area. Ad spend is billed separately.</p>
-      </div>
-      <div class="service">
-        <div class="tag">Add-on</div>
-        <h3>Website chat</h3>
-        <p>A chat on your site answers common questions about hours, services, and booking, and passes anything else to you, so visitors get an answer right away.</p>
-      </div>
-      <div class="service">
-        <div class="tag">Core</div>
-        <h3>Local walkthrough</h3>
-        <p>For Sonoma County clients, we visit in person, look at how customers find and reach you, and map what can be automated. You can upload your own photos or send them to us.</p>
-      </div>
+    </div>
+    <div class="check" id="check">
+      <div class="tag">Free, no obligation</div>
+      <h3>The find-ability check</h3>
+      <p style="color:var(--soft);">We look up your business the way a customer would, and send you a short written summary of what we found:</p>
+      <ul>
+        <li>Where you appear on Google Maps and Google search for your service in your town</li>
+        <li>What an AI assistant like ChatGPT or Google's AI answers say about you, if anything</li>
+        <li>What is missing or out of date, and what we would fix first</li>
+      </ul>
+      <p class="fine" style="margin-top:0;">Results vary from search to search and we can't promise rankings. You get an honest picture, and you can act on it with or without us.</p>
+      <div class="actions" style="margin-top:20px;"><a href="#contact" class="btn">Request your check</a></div>
     </div>
   </div>
 </section>
@@ -186,8 +193,9 @@
           <li>Everything in Website and management</li>
           <li>Reviews and customer follow-up</li>
           <li>Analytics and reporting</li>
-          <li>Booking and reminder setup</li>
+          <li>Booking and reminder setup, plus automating repetitive tasks</li>
           <li>Marketing campaigns (ad spend billed separately)</li>
+          <li>Training for you and your team</li>
         </ul>
       </div>
     </div>
@@ -229,7 +237,7 @@
   <div class="wrap">
     <div class="label">Experience</div>
     <h2>Systems built at scale, and marketing that has to convert.</h2>
-    <p class="lede">Ten years of workflow and process automation, now with AI integration. Six years in brand marketing for global consumer brands.</p>
+    <p class="lede">Ten years of workflow and process automation, and six years in brand marketing for global consumer brands.</p>
     <p class="lede" style="margin-top:12px;">Former roles at Amazon, Activision, Scopely, adidas, Michael Kors, and Kate Spade.</p>
   </div>
 </section>
@@ -263,13 +271,13 @@
   <div class="wrap">
     <div class="label">Contact</div>
     <h2>Tell us about your business.</h2>
-    <p class="lede">We'll reply within one business day to set up a free consultation.</p>
+    <p class="lede">Ask for your free find-ability check, or just say hello. We reply within one business day.</p>
     <form action="https://assets.mailerlite.com/jsonp/2505974/forms/192842615590225366/subscribe" method="post" target="rrai-ml-frame-consult" id="rrai-consult-form">
       <input type="text" name="fields[name]" placeholder="Your name" required autocomplete="name">
       <input type="email" name="fields[email]" placeholder="you@business.com" required autocomplete="email">
       <input type="hidden" name="ml-submit" value="1">
       <input type="hidden" name="anticsrf" value="true">
-      <button type="submit">Request a consultation</button>
+      <button type="submit">Send request</button>
     </form>
     <div id="thanks">Thanks. We'll be in touch within one business day.</div>
     <p class="fine">You can unsubscribe at any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
